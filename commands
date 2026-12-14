@@ -1,0 +1,27 @@
+docker build -t myapp .
+
+docker run -d --name mycontainer -p 9092:80 myapp
+
+kubectl apply -f deployment.yml
+
+kubectl get deployments
+
+kubectl get pods
+
+kubectl apply -f service.yml
+
+kubectl scale deployment myapp --replicas=5
+
+kubectl get pods
+
+kubectl scale deployment myapp --replicas=2
+
+kubectl get pods
+
+kubectl delete pod POD_NAME
+
+kubectl get pods
+
+kubectl get endpoints myapp
+
+kubectl describe service myapp
